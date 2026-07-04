@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Air quality monitor by Vaishnav Balpande</title>
+<meta name="description" content="An ESP32 that watches the air in a room and shows it on your phone, without a router, an app or the internet.">
+<link rel="canonical" href="https://nodenexus.github.io/AirQualityMonitor/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Air quality monitor by Vaishnav Balpande">
+<meta property="og:description" content="An ESP32 that watches the air in a room and shows it on your phone, without a router, an app or the internet.">
+<meta property="og:url" content="https://nodenexus.github.io/AirQualityMonitor/">
+<meta property="og:image" content="https://nodenexus.github.io/AirQualityMonitor/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..600&amp;family=Google+Sans+Code:wght@400&amp;display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top wrap">
+<a class="me" href="https://projectsbyvaish.onrender.com"><img src="favicon.svg" alt="" width="34" height="34"><span>Vaishnav Balpande</span></a>
+<nav aria-label="Main"><a class="pill" href="../NodeNexus/">All projects</a><a class="pill dark" href="https://github.com/NodeNexus/AirQualityMonitor">GitHub</a></nav>
+</header>
+<main id="main">
+<div class="hero wrap"><h1>Air quality monitor</h1><p class="lead">An ESP32 that watches the air in a room and shows it on your phone, without a router, an app or the internet.</p><div class="actions"><a class="pill dark" href="https://github.com/NodeNexus/AirQualityMonitor">See the code</a><a class="pill" href="#build">Build it yourself</a></div></div>
+<section class="demo wrap" id="demo" aria-label="Demo">
+<div class="scene"><div class="device"><p class="address"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 6.4a8 8 0 0 1 11 0M4.8 9a4.8 4.8 0 0 1 6.4 0"/><circle cx="8" cy="11.8" r="1.1" fill="currentColor"/></svg><span>192.168.4.1</span></p><iframe src="device.html" title="The page this board serves"></iframe></div></div>
+<div class="world"><h2>Try it here</h2><p class="about">On the left is the page the board really serves. The board, its sensors and the world around it are simulated.</p><div id="controls"></div><div id="outputs"></div><footer><p class="about">Time runs 20 times faster here, so the one-minute warm-up takes three seconds.</p><button class="pill" id="pause" type="button">Pause</button></footer></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>What it does</h2></div>
+<div><ul class="lines"><li>Reads the gas level, temperature and humidity every two seconds.</li><li>Compares the air with the cleanest it has seen since it started: 100 is clean, 200 is twice that signal.</li><li>Turns the number into plain words, from &quot;Clean&quot; to &quot;Poor. Open a window&quot;.</li><li>Says so when a sensor is unplugged, instead of showing a made-up number.</li></ul></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Wiring</h2><div><h3>You need</h3><ul><li>ESP32 dev board</li><li>MQ135 gas sensor module</li><li>DHT22 temperature and humidity sensor</li><li>10 kΩ and 20 kΩ resistor</li></ul></div></div>
+<div><div class="panel"><table class="wiring"><thead><tr><th scope="col">Part</th><th scope="col">Pin</th><th aria-hidden="true"></th><th scope="col" class="edge">ESP32</th></tr></thead><tbody><tr><th scope="rowgroup" class="partname" rowspan="1">MQ135</th><td class="pinname">AOUT<small>through a 10 kΩ / 20 kΩ divider, the module outputs up to 5 V</small></td><td class="wire" aria-hidden="true" style="--wire:#c8553d"></td><td class="edge">GPIO34</td></tr><tr class="group"><th scope="rowgroup" class="partname" rowspan="1">DHT22</th><td class="pinname">DATA<small>add a 10 kΩ pull-up to 3.3 V if the sensor has no module board</small></td><td class="wire" aria-hidden="true" style="--wire:#d39a2c"></td><td class="edge">GPIO4</td></tr></tbody></table></div><div class="text" style="margin-top:28px"><p>MQ135 to 5 V, DHT22 to 3.3 V, all grounds together.</p></div></div>
+</section>
+<section class="part wrap" id="build">
+<div class="side"><h2>Build it</h2><div><h3>Libraries</h3><ul><li>ESP Async WebServer 3.12.1</li><li>Async TCP 3.6.1</li><li>ArduinoJson 7.4.3</li><li>DHT sensor library 1.4.7</li><li>Adafruit Unified Sensor 1.2.0</li></ul></div></div>
+<div><ol class="steps"><li><div>Open <code>AirQualityMonitor.ino</code> in the Arduino IDE and change <code>AP_PASSWORD</code> near the top (8 characters or more).</div></li><li><div>Choose the board <strong>ESP32 Dev Module</strong> and upload.</div></li><li><div>Join the Wi-Fi network <code>AirQuality-ESP32</code> with your phone and open <a href="http://192.168.4.1">http://192.168.4.1</a>.</div></li><li><div>Wait about a minute. The MQ135 has a heater, and readings drift until it is warm.</div></li></ol></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Settings</h2></div>
+<div><div class="panel"><table class="data" role="table"><thead><tr role="row"><th scope="col" role="columnheader">Setting</th><th scope="col" role="columnheader">Default</th><th scope="col" role="columnheader">What it does</th></tr></thead><tbody><tr role="row"><td role="cell"><code>SAMPLE_MS</code></td><td role="cell">2000</td><td role="cell">Time between readings. The DHT22 needs two seconds.</td></tr><tr role="row"><td role="cell"><code>WARMUP_MS</code></td><td role="cell">60000</td><td role="cell">How long the gas reading is held back after power-on.</td></tr><tr role="row"><td role="cell"><code>MIN_GAS_MV</code></td><td role="cell">50</td><td role="cell">Below this the gas sensor counts as unplugged.</td></tr></tbody></table></div></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Good to know</h2></div>
+<div><ul class="lines"><li>An MQ135 is not a calibrated instrument. The index is relative and is not an official AQI.</li><li>The clean-air baseline starts again after every power cut.</li></ul></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Tested</h2></div>
+<div><div class="text"><p>The sketch compiles for the <strong>ESP32 Dev Module</strong> (esp32:esp32 4.0.0), and GitHub compiles it again on every push. The code was rewritten in December 2026 and has not run on a real board since. Check the wiring and try it without a load first.</p></div></div>
+</section>
+</main>
+<footer class="end wrap">
+<a class="next" href="../GreenhouseAutomation/"><span>Next project</span><b>Greenhouse controller</b></a>
+<p class="base"><a href="https://projectsbyvaish.onrender.com">Portfolio</a><a href="../NodeNexus/">All projects</a><a href="https://github.com/NodeNexus">GitHub</a></p>
+</footer>
+<script>if (new URLSearchParams(location.search).has('shot')) document.documentElement.classList.add('shot');</script>
+<script type="module">import sim from './sims/air.js'; import { run } from './kit.js'; run(sim);</script>
+</body>
+</html>
